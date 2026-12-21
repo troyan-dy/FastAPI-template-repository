@@ -1,10 +1,12 @@
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
 
 import fastapi
 import pytest_asyncio
-from async_asgi_testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 
 from app import app
+
+BASE_URL = "http://test"
 
 
 @pytest_asyncio.fixture
@@ -13,6 +15,7 @@ async def test_app() -> fastapi.FastAPI:
 
 
 @pytest_asyncio.fixture
-async def client(test_app) -> AsyncGenerator[TestClient, None]:
-    async with TestClient(test_app) as client:
-        yield client
+async def client(test_app) -> AsyncGenerator[AsyncClient, None]:
+    transport = ASGITransport(app=test_app)
+    async with AsyncClient(transport=transport, base_url=BASE_URL) as async_client:
+        yield async_client
