@@ -1,8 +1,10 @@
 PYTHON ?= python3.14
 
+.PHONY: setup test lint wps format start stop
+
 setup:
 	$(PYTHON) -m pip install -r requirements.txt
-	$(PYTHON) -m pip install -r resuirements.dev.txt
+	$(PYTHON) -m pip install -r requirements.dev.txt
 test:
 	$(PYTHON) -m pytest tests/
 
